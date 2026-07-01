@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Student Portfolio</title>
+    <style>
+        /* CSS Styling - Makes your website look modern */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin-bottom: 5px;
+            font-size: 2.5rem;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .skill-badge {
+            background: #eef2f3;
+            color: #2c3e50;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #dcdde1;
+        }
+        .project-card {
+            background: #f9f9f9;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .project-card h3 {
+            color: #2980b9;
+            margin-bottom: 8px;
+        }
+        .project-card p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <!-- 1. Change to your real name -->
+        <h1>Anjali Pal</h1>
+        <p>BCA Student | Aspiring Software Developer</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <!-- 2. Change [Your College Name] to your actual college -->
+            <p>Hi, I am a final-year BCA (Bachelor of Computer Applications) student at Dr. Virendra Swaroop Institute Of Computer Studies. I have a strong foundation in computer science fundamentals, databases, and core programming concepts. Currently, I am focusing on building practical projects and enhancing my technical skills to transition smoothly into a professional software development role.</p>
+            <a href="#" class="btn">Download Resume</a>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-list">
+                <!-- 3. Add or remove skills based on what you study -->
+                <div class="skill-badge">C / C++</div>
+                <div class="skill-badge">Python</div>
+                <div class="skill-badge">Java</div>
+                <div class="skill-badge">HTML5 & CSS3</div>
+                <div class="skill-badge">JavaScript</div>
+                <div class="skill-badge">cloud computing</div>
+                <div class="skill-badge">AI/ML</div>
+                <div class="skill-badge">Data Structures with c (DSA)</div>
+                <div class="skill-badge">Git & GitHub</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Academic & Personal Projects</h2>
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <h3>1. Face Detection  System</h3>
+                <p>It is a computer vision system using openCV and python that uses machine learning to automatically locate human faces in image and video streams.</p>
+                <a href="https://github.com/anjali89310/face-detections" target="_blank" class="btn">View Code on GitHub</a>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <h3>2. Graph in graphana</h3>
+                <p>A Data Visulization projects using grafana to create interactive dashboards, monitoring system matrics and displaying real time graphs. </p>
+                <a href="https://github.com/anjali89310/anjali-pal/blob/main/graph%20in%20grafana.docx" target="_blank" class="btn">View Code on GitHub</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer & Contact Section -->
+    <footer>
+        <p>Connect with me: <a href="palrakesh7006@gmail.com">palrakesh7006@example.com</a></p>
+        <p style="margin-top: 10px;">
+            <a href="#" target="_blank">LinkedIn</a> | 
+            <a href="https://github.com/anjali-pal" target="_blank">Github</a>
+        </p>
+        <p style="font-size: 12px; margin-top: 15px; color: #bdc3c7;">&copy; 2026 | Designed & Built by Me</p>
+    </footer>
+
+</body>
+</html>
