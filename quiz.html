@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+           <meta charset="UTF-8">
+           <meta name="viewport" content="width=device-width, initial-scale=1.0">
+           <title> My First Quiz App</title>
+           <style>
+               body {
+                     font-family: Arial, sans-serif;
+                     background-color:#f4f4f4;
+                     padding: 20px;
+                    }
+                    .quiz-container {
+                        background-color: white;
+                        max-width: 600px;
+                        margin: 0 auto;
+                        padding: 20px;
+                        border-radius: 8px;
+                        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                    }
+                    .question {
+                        margin-bottom: 20px;
+                    }
+                    .options {
+                        margin-bottom: 15px;
+                    }
+                    .submit-btn{
+                        background-color: #3498db;
+                        color: white;
+                        padding: 10px 20px;
+                        border: none;
+                        border-radius: 5px;
+                        cursor: pointer;
+                    }
+                    .submit-btn:hover {
+                        background-color: #2980b9;
+                    }
+             </style>
+     </head>
+
+     <body>
+           <div class="quiz-container">
+            <h1>BCA Tech Quiz</h1>
+            <p>Test your basic computer knowledge!</p>
+            <hr style="margin-bottom: 20px;">
+        
+        <form id="quizForm">
+
+            <div class="question">
+                <h3>1. What does HTML stands for?</h3>
+                <div class="options">
+                    <input type="radio" id="q1a" name="q1" value="A">
+                    <label for="q1a">High Text Machine Language</label><br>
+
+                    <input type="radio" id="q1b" name="q1" value="B">
+                    <label for="q1b">Hyper Text Markup Language</label><br>
+
+
+                    <input type="radio" id="q1c" name="q1" value="C">
+                    <label for="q1c">Hyper Text Meaning Language</label><br>
+
+
+                    <input type="radio" id="q1d" name="q1" value="D">
+                    <label for="q1d">High Text Transformation Language</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>2. Which of the following is an Object-Oriented Programming (OOP) Language?</h3>
+                <div class="options">
+                    <input type="radio" id="q2a" name="q2" value="A">
+                    <label for="q2a">C Language</label><br>
+
+                    <input type="radio" id="q2b" name="q2" value="B">
+                    <label for="q2b">HTML</label><br>
+
+
+                    <input type="radio" id="q2c" name="q2" value="C">
+                    <label for="q2c">Java</label><br>
+
+
+                    <input type="radio" id="q2d" name="q2" value="D">
+                    <label for="q2d">Python</label>
+                </div>
+            </div>
+
+
+            <div class="question">
+                <h3>3. Which of the following is an Input Device?</h3>
+                <div class="options">
+                    <input type="radio" id="q3a" name="q3" value="A">
+                    <label for="q3a">Monitor</label><br>
+
+                    <input type="radio" id="q3b" name="q3" value="B">
+                    <label for="q3b">keyboard</label><br>
+
+
+                    <input type="radio" id="q3c" name="q3" value="C">
+                    <label for="q3c">Printer</label><br>
+
+
+                    <input type="radio" id="q3d" name="q3" value="D">
+                    <label for="q3d">Speaker</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>4. What does DBMS stands for?</h3>
+                <div class="options">
+                    <input type="radio" id="q4a" name="q4" value="A">
+                    <label for="q4a">Database Managememt system </label><br>
+
+                    <input type="radio" id="q4b" name="q4" value="B">
+                    <label for="q4b">Database Monitoring System</label><br>
+
+
+                    <input type="radio" id="q4c" name="q4" value="C">
+                    <label for="q4c">Data Basic Management System</label><br>
+
+
+                    <input type="radio" id="q4d" name="q4" value="D">
+                    <label for="q4d">DataBase Meaning System</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>5. Which fast, volatile memory sits directly between the CPU and the main RAM?</h3>
+                <div class="options">
+                    <input type="radio" id="q5a" name="q5" value="A">
+                    <label for="q5a">Secondary Memory</label><br>
+
+                    <input type="radio" id="q5b" name="q5" value="B">
+                    <label for="q5b">Primary Memory</label><br>
+
+
+                    <input type="radio" id="q5c" name="q5" value="C">
+                    <label for="q5c">Cache Memory</label><br>
+
+
+                    <input type="radio" id="q5d" name="q5" value="D">
+                    <label for="q5d">Random Access Memory</label>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="checkScore()">Submit Quiz</button>
+        </form>
+
+        <div id="result" style="margin-top: 20px; font-size: 18px; font-weight: bold; color: #2c3e50;"></div>
+ </div> 
+
+ <script>
+        function checkScore() {
+            // 1. Check if a radio button is selected for all 5 questions
+            let q1Checked = document.querySelector('input[name="q1"]:checked');
+            let q2Checked = document.querySelector('input[name="q2"]:checked');
+            let q3Checked = document.querySelector('input[name="q3"]:checked');
+            let q4Checked = document.querySelector('input[name="q4"]:checked');
+            let q5Checked = document.querySelector('input[name="q5"]:checked');
+
+            // 2. Condition: If ANY of the 5 questions is not selected
+            // The '||' operator means 'OR'
+            if (!q1Checked || !q2Checked || !q3Checked || !q4Checked || !q5Checked) {
+                // Display a warning alert and stop the execution
+                alert("Please answer all 5 questions before submitting the quiz!");
+                return; // Stops the code here, preventing redirection
+            }
+
+            
+            // 2. Initialize Score to 0
+            let score = 0;
+
+            // 3. Define the Correct Answers for your quiz
+            // Change "B", "C", etc., based on your correct option values
+            if (q1Checked.value === "B") { score++; }
+            if (q2Checked.value === "A") { score++; }
+            if (q3Checked.value === "B") { score++; }
+            if (q4Checked.value === "A") { score++; }
+            if (q5Checked.value === "C") { score++; }
+
+            // 4. Alert the user with their immediate score
+            alert("Quiz Completed! Your Score is: " + score + " out of 5");
+
+            // 5. OPTIONAL: If you still want to go to the thank you page after showing the score
+            window.location.href = "thankyou.html?score=" + score ;
+        }
+    </script>
+
+           
+</body>
+</html>
+
+
+
+     </body>
+
+
+</html>

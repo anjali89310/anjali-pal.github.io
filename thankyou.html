@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Submitted</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .success-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #2ecc71; /* हरा रंग सफलता दिखाने के लिए */
+            margin-bottom: 10px;
+        }
+        p {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        .back-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div class="success-box">
+        <h1>Quiz Completed! 🎉</h1>
+        
+        <div class="score-display" id="displayScore">Your Score: 0 out of 5</div>
+        
+        <p class="feedback-message" id="feedbackText">Thank you for taking the quiz.</p>
+        
+        <a href="index.html" class="back-btn">Back to Portfolio</a>
+    </div>
+
+    <script>
+        // 1. URL से स्कोर (Score) निकालने का जावास्क्रिप्ट कोड
+        const urlParams = new URLSearchParams(window.location.search);
+        // स्कोर को टेक्स्ट से नंबर में बदलने के लिए parseInt का इस्तेमाल किया है
+        const score = parseInt(urlParams.get('score')) || 0;
+
+        // 2. स्क्रीन पर स्कोर सेट करना
+        document.getElementById("displayScore").innerText = "Your Score: " + score + " out of 5";
+
+        // 3. स्कोर के हिसाब से अलग-अलग मैसेज दिखाना (शर्तें/Conditions)
+        let feedback = "";
+
+        if (score === 5) {
+            feedback = "⭐ Excellent! Well done, keep it up! Perfect score!";
+        } else if (score === 4 || score === 3) {
+            feedback = "👍 Good job! Great effort, you have a solid understanding of the basics.";
+        } else if (score === 2) {
+            feedback = "📚 Not bad! But you need a little more practice. Keep learning!";
+        } else {
+            // 0 या 1 नंबर आने पर
+            feedback = "💪 Don't give up! Revision is the key to success. Try again and upgrade your skills!";
+        }
+
+        // 4. मैसेज को HTML पेज पर दिखाना
+        document.getElementById("feedbackText").innerHTML = feedback;
+    </script>
+
+</body>
+</html>
